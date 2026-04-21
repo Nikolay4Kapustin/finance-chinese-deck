@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Finance Chinese" />
+    <title>Finance Chinese Deck</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">商</div>
+          <div>
+            <p class="eyebrow">Finance / Investment / Diplomacy</p>
+            <h1>Практический бизнес-китайский</h1>
+            <p class="subtitle">
+              1000 реально применимых терминов по финансам, инвестициям, цифровым
+              финансам, бухгалтерии и дипломатии.
+            </p>
+          </div>
+        </div>
+        <div class="stats" aria-label="Статистика">
+          <div class="stat">
+            <strong id="totalCount">0</strong>
+            <span>терминов</span>
+          </div>
+          <div class="stat">
+            <strong id="knownCount">0</strong>
+            <span>знаю</span>
+          </div>
+          <div class="stat">
+            <strong id="repeatCount">0</strong>
+            <span>повторить</span>
+          </div>
+          <div class="stat">
+            <strong id="favoriteCount">0</strong>
+            <span>избранное</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p>
+            База собрана под реальную профессиональную среду: treasury, payments,
+            reporting, capital markets, compliance, project finance, procurement,
+            sustainable finance и международные переговоры.
+          </p>
+          <div class="tags" aria-label="Темы">
+            <span>人民币跨境支付系统</span>
+            <span>熊猫债</span>
+            <span>项目融资</span>
+            <span>环境和社会框架</span>
+            <span>跨境结算</span>
+          </div>
+        </div>
+        <div class="install-card">
+          <p class="install-title">Отдельное приложение</p>
+          <p class="install-copy">
+            Уже можно установить на телефон и планшет как PWA через меню браузера.
+          </p>
+          <button id="installBtn" class="btn dark" type="button" hidden>Установить</button>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Фильтры">
+        <input
+          id="searchInput"
+          class="control"
+          type="search"
+          placeholder="Поиск по китайскому, пиньиню или русскому"
+        />
+        <select id="domainSelect" class="control">
+          <option value="all">Все направления</option>
+        </select>
+        <select id="modeSelect" class="control">
+          <option value="all">Все карточки</option>
+          <option value="new">Новые</option>
+          <option value="repeat">Повторить</option>
+          <option value="known">Знаю</option>
+          <option value="favorite">Избранное</option>
+        </select>
+      </section>
+
+      <section class="study">
+        <article class="deck">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <p id="cardDomain" class="card-domain"></p>
+                <h2 id="cardHanzi" class="card-hanzi"></h2>
+                <p id="cardPinyin" class="card-pinyin"></p>
+                <p id="cardTranslation" class="card-translation"></p>
+              </div>
+              <button id="favoriteBtn" class="favorite" type="button" aria-label="Избранное">
+                ☆
+              </button>
+            </div>
+
+            <div class="card-body">
+              <p id="cardNote" class="card-note"></p>
+
+              <div class="actions">
+                <button id="showBtn" class="btn dark" type="button">Показать контекст</button>
+                <button id="repeatBtn" class="btn soft-orange" type="button">Повторить</button>
+                <button id="knownBtn" class="btn soft" type="button">Знаю</button>
+              </div>
+
+              <div id="answer" class="answer">
+                <section class="answer-block">
+                  <p class="answer-label">Контекст</p>
+                  <p id="contextText" class="answer-text"></p>
+                </section>
+                <section class="answer-block">
+                  <p class="answer-label">Пример</p>
+                  <p id="exampleZh" class="example-zh"></p>
+                  <p id="examplePy" class="example-py"></p>
+                  <p id="exampleRu" class="example-ru"></p>
+                </section>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="sidebar">
+          <div id="emptyState" class="empty">По этому фильтру ничего не найдено.</div>
+          <div id="cardList" class="list" aria-label="Термины"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./terms.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
